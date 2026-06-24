@@ -1,0 +1,11 @@
+{
+  "_comment": "Example preset override consumed by --gain-params. Values here are ILLUSTRATIVE placeholders, NOT production tuning. Replace with parameters appropriate to your own loudness/AGC kernel. Every field accepted by your ParsePreset can be overridden without recompiling.",
+  "v2": {
+    "presets": {
+      "speech":          {"TargetLevelDbfs": -16, "TargetMiddleLevelDbfs": -24, "TargetSmallLevelDbfs": -32, "NoiseGateLevelDbfs": -56},
+      "music":           {"TargetLevelDbfs": -16, "TargetMiddleLevelDbfs": -24, "TargetSmallLevelDbfs": -32, "NoiseGateLevelDbfs": -70},
+      "mixed":           {"TargetLevelDbfs": -16, "TargetMiddleLevelDbfs": -24, "TargetSmallLevelDbfs": -32, "NoiseGateLevelDbfs": -60},
+      "speech_with_bgm": {"TargetLevelDbfs": -16, "TargetMiddleLevelDbfs": -24, "TargetSmallLevelDbfs": -32, "NoiseGateLevelDbfs": -60}
+    }
+  }
+}

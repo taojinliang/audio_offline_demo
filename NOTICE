@@ -1,0 +1,16 @@
+audio_offline_demo
+Copyright 2026 The audio_offline_demo Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository is a methodology / evaluation-framework showcase. It does NOT
+include any loudness / AGC algorithm kernel; you must supply your own (see
+README). The C++ CLI shell links against an external audio-processing kernel
+that is not part of this repository.
+
+Third-party Python dependencies (installed via requirements.txt, each under its
+own license):
+  - numpy, scipy, soundfile, pyloudnorm, pesq, openpyxl, pytest
+
+Optional:
+  - onnxruntime (for DNSMOS P.835, downloaded on demand)

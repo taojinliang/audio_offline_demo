@@ -1,0 +1,14 @@
+numpy>=1.22
+scipy>=1.9
+soundfile>=0.12
+pyloudnorm>=0.1.1
+# 主观感知质量评分（ITU-T P.862），pesq_score.py 和 evaluate.py --pesq-ref-label 用
+pesq>=0.0.4
+# 生成主观试听清单 xlsx，subjective_eval.py 用
+openpyxl>=3.1
+# 跑 scripts/agc_eval/tests/ 等单测用
+pytest>=7.0
+# DNSMOS P.835 无参考 MOS 评分（evaluate.py --mos 用，可选）
+# 安装：pip install onnxruntime
+# 模型文件首次运行时自动下载到 ~/.cache/dnsmos_p835/
+# onnxruntime>=1.14
