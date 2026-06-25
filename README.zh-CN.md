@@ -27,6 +27,21 @@
 （"V1" 基线 vs "V2" 内容感知）喂给你的内核，再计算一整套指标，让你用硬数据而非拍脑袋
 去对比算法或调参。
 
+## 它是怎么建出来的（AI 辅助研发工作流）
+
+本仓库同时是一份 **AI-coding 方法论展示**，而不只是一个音频工具。这里每个模块都由一套
+**可复用、spec 驱动**的闭环产出——**头脑风暴 → 设计文档 → 计划 → 测试先行(红→绿)的
+子 agent 实现 → 领域代码评审 → 指标验证**——而非「让 AI 一把梭写」。`scripts/` 下的评测
+工具链是测试先行搭起来的:**6 个模块共 48 个单测**(46 通过、2 个因环境跳过),覆盖 25 个
+命令行工具。
+
+- 工作流本体，含每个阶段的可复用提示词模板:
+  [`docs/AI-CODING-WORKFLOW.md`](docs/AI-CODING-WORKFLOW.md)
+- 评审 AI 生成 DSP 代码所用的领域清单:
+  [`docs/CODE-REVIEW-CHECKLIST.md`](docs/CODE-REVIEW-CHECKLIST.md)
+- 一份实战案例——把工作流端到端用到 AGC 项目上、逐步对照 git 证据:
+  [`docs/CASE-STUDY-AGC.md`](docs/CASE-STUDY-AGC.md)
+
 ## 能力
 
 - **批量 A/B 评测**——一条命令把整个语料过一遍 V1 vs V2，得到逐文件与跨文件统计。
@@ -55,6 +70,7 @@ audio_offline_demo/
     ├── agc_eval/           # 响度/动态/真峰/泵浦/THD+N/PESQ + 报告
     │   └── README.md       # ← 指标详解词表（建议先读）
     ├── classifier_eval/    # 4 类分类器评测、LR 训练、阈值扫描
+    ├── rule_based_classifier/  # 规则式内容分类器(无模型) + 15 个测试
     ├── auto_tune/          # 迭代驱动、指标 ledger、参数快照
     ├── build_testset/      # 把原始素材转成 PCM-16 WAV 测试集
     └── utils/              # 真峰 FIR、混音、归一化、数据集辅助

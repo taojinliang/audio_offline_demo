@@ -35,6 +35,22 @@ files through your kernel in two configurations ("V1" baseline vs. "V2"
 content-aware), then computes a battery of metrics so you can compare algorithms
 or tune parameters with hard numbers instead of guesswork.
 
+## How this was built (AI-coding workflow)
+
+This repo is also a **showcase of an AI-coding methodology**, not just an audio
+tool. Every module here was produced by a repeatable, spec-driven loop —
+**Brainstorm → Spec → Plan → test-first (red→green) sub-agent implementation →
+domain code review → metric verification** — rather than free-form "ask the AI to
+write it". The eval toolkit under `scripts/` was built test-first: **48 unit tests
+across 6 modules** (46 passing, 2 environment-skipped) over 25 command-line tools.
+
+- The workflow, with reusable prompt templates for each stage:
+  [`docs/AI-CODING-WORKFLOW.md`](docs/AI-CODING-WORKFLOW.md)
+- The domain checklist used to review AI-generated DSP code:
+  [`docs/CODE-REVIEW-CHECKLIST.md`](docs/CODE-REVIEW-CHECKLIST.md)
+- A worked case study — the workflow applied end-to-end to the AGC project,
+  mapped to git evidence: [`docs/CASE-STUDY-AGC.md`](docs/CASE-STUDY-AGC.md)
+
 ## Features
 
 - **Batch A/B evaluation** — run a whole corpus through V1 vs. V2, get per-clip
@@ -68,6 +84,7 @@ audio_offline_demo/
     ├── agc_eval/           # loudness/dynamics/true-peak/pumping/THD+N/PESQ + reports
     │   └── README.md       # ← detailed metric glossary (read this)
     ├── classifier_eval/    # 4-class classifier eval, LR training, threshold sweeps
+    ├── rule_based_classifier/  # rule-based content classifier (no model) + 15 tests
     ├── auto_tune/          # iteration driver, metrics ledger, param snapshots
     ├── build_testset/      # prepare PCM-16 WAV test sets from raw media
     └── utils/              # true-peak FIR, mixing, normalization, dataset helpers
